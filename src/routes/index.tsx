@@ -51,15 +51,30 @@ const trustLogos = [
     name: "IELTS",
     imageUrl: "https://cdn.shopify.com/s/files/1/0739/4931/5203/files/ielts.png",
   },
-  { name: "British Airways" },
-  { name: "WES" },
-  { name: "Emirates" },
+  {
+    name: "Wise",
+    imageUrl: "https://cdn.shopify.com/s/files/1/0739/4931/5203/files/wise.png",
+  },
+  {
+    name: "TravelPayouts",
+    imageUrl: "https://cdn.shopify.com/s/files/1/0739/4931/5203/files/travelpayouts.png",
+  },
+  {
+    name: "Booking.com",
+    imageUrl: "https://cdn.shopify.com/s/files/1/0739/4931/5203/files/bookingcom.png",
+  },
   {
     name: "Revolut",
     imageUrl: "https://cdn.shopify.com/s/files/1/0739/4931/5203/files/revolut.png?v=1785215488",
   },
-  { name: "Allianz" },
-  { name: "DHL" },
+  {
+    name: "Expedia",
+    imageUrl: "https://cdn.shopify.com/s/files/1/0739/4931/5203/files/expedia.png",
+  },
+  {
+    name: "Anthropic",
+    imageUrl: "https://cdn.shopify.com/s/files/1/0739/4931/5203/files/anthropic.png",
+  },
 ];
 
 const steps = [
