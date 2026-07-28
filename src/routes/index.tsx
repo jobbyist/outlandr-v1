@@ -46,7 +46,36 @@ const fadeUp = {
   show: { opacity: 1, y: 0 },
 };
 
-const trustLogos = ["IELTS", "British Airways", "WES", "Emirates", "Revolut", "Allianz", "DHL"];
+const trustLogos = [
+  {
+    name: "IELTS",
+    imageUrl: "https://cdn.shopify.com/s/files/1/0739/4931/5203/files/ielts.png",
+  },
+  {
+    name: "Wise",
+    imageUrl: "https://cdn.shopify.com/s/files/1/0739/4931/5203/files/wise.png",
+  },
+  {
+    name: "TravelPayouts",
+    imageUrl: "https://cdn.shopify.com/s/files/1/0739/4931/5203/files/travelpayouts.png",
+  },
+  {
+    name: "Booking.com",
+    imageUrl: "https://cdn.shopify.com/s/files/1/0739/4931/5203/files/bookingcom.png",
+  },
+  {
+    name: "Revolut",
+    imageUrl: "https://cdn.shopify.com/s/files/1/0739/4931/5203/files/revolut.png?v=1785215488",
+  },
+  {
+    name: "Expedia",
+    imageUrl: "https://cdn.shopify.com/s/files/1/0739/4931/5203/files/expedia.png",
+  },
+  {
+    name: "Anthropic",
+    imageUrl: "https://cdn.shopify.com/s/files/1/0739/4931/5203/files/anthropic.png",
+  },
+];
 
 const steps = [
   {
@@ -186,12 +215,19 @@ function Index() {
             </p>
             <div className="mt-5 flex flex-wrap items-center justify-center gap-x-10 gap-y-4">
               {trustLogos.map((logo) => (
-                <span
-                  key={logo}
-                  className="text-sm font-semibold tracking-wide text-muted-foreground/70"
-                >
-                  {logo}
-                </span>
+                <div key={logo.name}>
+                  {logo.imageUrl ? (
+                    <img
+                      src={logo.imageUrl}
+                      alt={logo.name}
+                      className="h-6 opacity-70 grayscale hover:opacity-100 hover:grayscale-0 transition-all duration-300"
+                    />
+                  ) : (
+                    <span className="text-sm font-semibold tracking-wide text-muted-foreground/70">
+                      {logo.name}
+                    </span>
+                  )}
+                </div>
               ))}
             </div>
           </div>
