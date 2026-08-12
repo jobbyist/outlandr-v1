@@ -14,7 +14,249 @@ export type Database = {
   }
   public: {
     Tables: {
-      [_ in never]: never
+      assessments: {
+        Row: {
+          answers: Json
+          completed: boolean
+          created_at: string
+          direction: string | null
+          id: string
+          scores: Json
+          updated_at: string
+          user_id: string
+        }
+        Insert: {
+          answers?: Json
+          completed?: boolean
+          created_at?: string
+          direction?: string | null
+          id?: string
+          scores?: Json
+          updated_at?: string
+          user_id: string
+        }
+        Update: {
+          answers?: Json
+          completed?: boolean
+          created_at?: string
+          direction?: string | null
+          id?: string
+          scores?: Json
+          updated_at?: string
+          user_id?: string
+        }
+        Relationships: []
+      }
+      entitlements: {
+        Row: {
+          created_at: string
+          plan: string
+          plan_activated_at: string | null
+          plan_status: string
+          report_paid: boolean
+          report_paid_at: string | null
+          updated_at: string
+          user_id: string
+        }
+        Insert: {
+          created_at?: string
+          plan?: string
+          plan_activated_at?: string | null
+          plan_status?: string
+          report_paid?: boolean
+          report_paid_at?: string | null
+          updated_at?: string
+          user_id: string
+        }
+        Update: {
+          created_at?: string
+          plan?: string
+          plan_activated_at?: string | null
+          plan_status?: string
+          report_paid?: boolean
+          report_paid_at?: string | null
+          updated_at?: string
+          user_id?: string
+        }
+        Relationships: []
+      }
+      partners: {
+        Row: {
+          category: string
+          cost_from: number | null
+          cost_note: string | null
+          created_at: string
+          cta_label: string
+          cta_url: string
+          description: string
+          directions: string[]
+          featured: boolean
+          id: string
+          name: string
+          rating: number | null
+          sort_order: number
+          timeline: string | null
+        }
+        Insert: {
+          category: string
+          cost_from?: number | null
+          cost_note?: string | null
+          created_at?: string
+          cta_label?: string
+          cta_url: string
+          description: string
+          directions?: string[]
+          featured?: boolean
+          id?: string
+          name: string
+          rating?: number | null
+          sort_order?: number
+          timeline?: string | null
+        }
+        Update: {
+          category?: string
+          cost_from?: number | null
+          cost_note?: string | null
+          created_at?: string
+          cta_label?: string
+          cta_url?: string
+          description?: string
+          directions?: string[]
+          featured?: boolean
+          id?: string
+          name?: string
+          rating?: number | null
+          sort_order?: number
+          timeline?: string | null
+        }
+        Relationships: []
+      }
+      payments: {
+        Row: {
+          amount: number
+          created_at: string
+          currency: string
+          email: string | null
+          id: string
+          include_report: boolean
+          plan: string | null
+          purpose: string
+          raw: Json | null
+          reference: string
+          status: string
+          updated_at: string
+          user_id: string
+        }
+        Insert: {
+          amount: number
+          created_at?: string
+          currency?: string
+          email?: string | null
+          id?: string
+          include_report?: boolean
+          plan?: string | null
+          purpose: string
+          raw?: Json | null
+          reference: string
+          status?: string
+          updated_at?: string
+          user_id: string
+        }
+        Update: {
+          amount?: number
+          created_at?: string
+          currency?: string
+          email?: string | null
+          id?: string
+          include_report?: boolean
+          plan?: string | null
+          purpose?: string
+          raw?: Json | null
+          reference?: string
+          status?: string
+          updated_at?: string
+          user_id?: string
+        }
+        Relationships: []
+      }
+      profiles: {
+        Row: {
+          created_at: string
+          email: string | null
+          full_name: string | null
+          id: string
+          updated_at: string
+        }
+        Insert: {
+          created_at?: string
+          email?: string | null
+          full_name?: string | null
+          id: string
+          updated_at?: string
+        }
+        Update: {
+          created_at?: string
+          email?: string | null
+          full_name?: string | null
+          id?: string
+          updated_at?: string
+        }
+        Relationships: []
+      }
+      roadmap_tasks: {
+        Row: {
+          ai_guidance: string | null
+          category: string
+          cost_estimate: number
+          created_at: string
+          dependencies: string[]
+          description: string | null
+          duration_estimate: string | null
+          id: string
+          phase: string
+          priority: string
+          sort_order: number
+          status: string
+          title: string
+          updated_at: string
+          user_id: string
+        }
+        Insert: {
+          ai_guidance?: string | null
+          category?: string
+          cost_estimate?: number
+          created_at?: string
+          dependencies?: string[]
+          description?: string | null
+          duration_estimate?: string | null
+          id?: string
+          phase?: string
+          priority?: string
+          sort_order?: number
+          status?: string
+          title: string
+          updated_at?: string
+          user_id: string
+        }
+        Update: {
+          ai_guidance?: string | null
+          category?: string
+          cost_estimate?: number
+          created_at?: string
+          dependencies?: string[]
+          description?: string | null
+          duration_estimate?: string | null
+          id?: string
+          phase?: string
+          priority?: string
+          sort_order?: number
+          status?: string
+          title?: string
+          updated_at?: string
+          user_id?: string
+        }
+        Relationships: []
+      }
     }
     Views: {
       [_ in never]: never
