@@ -99,7 +99,10 @@ function MarketplacePage() {
               <div className="mt-4 space-y-2">
                 <p className="flex items-center gap-2 text-sm">
                   <Coins className="h-4 w-4 text-primary" />
-                  {partner.cost_from > 0 ? `From ${formatZar(partner.cost_from)}` : "Free intro"}
+                  {(partner.cost_from ?? 0) > 0
+                    ? `From ${formatZar(partner.cost_from ?? 0)}`
+                    : "Free intro"}
+
                   {partner.cost_note ? (
                     <span className="text-xs text-muted-foreground">· {partner.cost_note}</span>
                   ) : null}
