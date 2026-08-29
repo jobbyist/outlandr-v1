@@ -20,6 +20,7 @@ import { Route as AuthenticatedMarketplaceRouteImport } from './routes/_authenti
 import { Route as AuthenticatedDashboardRouteImport } from './routes/_authenticated/dashboard'
 import { Route as AuthenticatedPaymentCallbackRouteImport } from './routes/_authenticated/payment/callback'
 import { Route as ApiPublicWebhooksPaystackRouteImport } from './routes/api/public/webhooks/paystack'
+import { Route as ApiPublicNewsroomGenerateRouteImport } from './routes/api/public/newsroom/generate'
 
 const SitemapDotxmlRoute = SitemapDotxmlRouteImport.update({
   id: '/sitemap.xml',
@@ -78,6 +79,12 @@ const ApiPublicWebhooksPaystackRoute =
     path: '/api/public/webhooks/paystack',
     getParentRoute: () => rootRouteImport,
   } as any)
+const ApiPublicNewsroomGenerateRoute =
+  ApiPublicNewsroomGenerateRouteImport.update({
+    id: '/api/public/newsroom/generate',
+    path: '/api/public/newsroom/generate',
+    getParentRoute: () => rootRouteImport,
+  } as any)
 
 export interface FileRoutesByFullPath {
   '/': typeof IndexRoute
@@ -89,6 +96,7 @@ export interface FileRoutesByFullPath {
   '/marketplace': typeof AuthenticatedMarketplaceRoute
   '/roadmap': typeof AuthenticatedRoadmapRoute
   '/payment/callback': typeof AuthenticatedPaymentCallbackRoute
+  '/api/public/newsroom/generate': typeof ApiPublicNewsroomGenerateRoute
   '/api/public/webhooks/paystack': typeof ApiPublicWebhooksPaystackRoute
 }
 export interface FileRoutesByTo {
@@ -101,6 +109,7 @@ export interface FileRoutesByTo {
   '/marketplace': typeof AuthenticatedMarketplaceRoute
   '/roadmap': typeof AuthenticatedRoadmapRoute
   '/payment/callback': typeof AuthenticatedPaymentCallbackRoute
+  '/api/public/newsroom/generate': typeof ApiPublicNewsroomGenerateRoute
   '/api/public/webhooks/paystack': typeof ApiPublicWebhooksPaystackRoute
 }
 export interface FileRoutesById {
@@ -115,6 +124,7 @@ export interface FileRoutesById {
   '/_authenticated/marketplace': typeof AuthenticatedMarketplaceRoute
   '/_authenticated/roadmap': typeof AuthenticatedRoadmapRoute
   '/_authenticated/payment/callback': typeof AuthenticatedPaymentCallbackRoute
+  '/api/public/newsroom/generate': typeof ApiPublicNewsroomGenerateRoute
   '/api/public/webhooks/paystack': typeof ApiPublicWebhooksPaystackRoute
 }
 export interface FileRouteTypes {
@@ -129,6 +139,7 @@ export interface FileRouteTypes {
     | '/marketplace'
     | '/roadmap'
     | '/payment/callback'
+    | '/api/public/newsroom/generate'
     | '/api/public/webhooks/paystack'
   fileRoutesByTo: FileRoutesByTo
   to:
@@ -141,6 +152,7 @@ export interface FileRouteTypes {
     | '/marketplace'
     | '/roadmap'
     | '/payment/callback'
+    | '/api/public/newsroom/generate'
     | '/api/public/webhooks/paystack'
   id:
     | '__root__'
@@ -154,6 +166,7 @@ export interface FileRouteTypes {
     | '/_authenticated/marketplace'
     | '/_authenticated/roadmap'
     | '/_authenticated/payment/callback'
+    | '/api/public/newsroom/generate'
     | '/api/public/webhooks/paystack'
   fileRoutesById: FileRoutesById
 }
@@ -164,6 +177,7 @@ export interface RootRouteChildren {
   AuthRoute: typeof AuthRoute
   PricingRoute: typeof PricingRoute
   SitemapDotxmlRoute: typeof SitemapDotxmlRoute
+  ApiPublicNewsroomGenerateRoute: typeof ApiPublicNewsroomGenerateRoute
   ApiPublicWebhooksPaystackRoute: typeof ApiPublicWebhooksPaystackRoute
 }
 
@@ -246,6 +260,13 @@ declare module '@tanstack/react-router' {
       preLoaderRoute: typeof ApiPublicWebhooksPaystackRouteImport
       parentRoute: typeof rootRouteImport
     }
+    '/api/public/newsroom/generate': {
+      id: '/api/public/newsroom/generate'
+      path: '/api/public/newsroom/generate'
+      fullPath: '/api/public/newsroom/generate'
+      preLoaderRoute: typeof ApiPublicNewsroomGenerateRouteImport
+      parentRoute: typeof rootRouteImport
+    }
   }
 }
 
@@ -273,6 +294,7 @@ const rootRouteChildren: RootRouteChildren = {
   AuthRoute: AuthRoute,
   PricingRoute: PricingRoute,
   SitemapDotxmlRoute: SitemapDotxmlRoute,
+  ApiPublicNewsroomGenerateRoute: ApiPublicNewsroomGenerateRoute,
   ApiPublicWebhooksPaystackRoute: ApiPublicWebhooksPaystackRoute,
 }
 export const routeTree = rootRouteImport
