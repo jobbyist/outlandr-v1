@@ -130,23 +130,12 @@ function AuthPage() {
             </p>
 
             <div className="mt-6 space-y-3">
-              <Button variant="glass" size="lg" className="w-full">
-                Continue with Google
-              </Button>
-              <Button variant="glass" size="lg" className="w-full">
-                Continue with Apple
-              </Button>
-            </div>
-
-            <div className="my-6 flex items-center gap-3">
-              <span className="h-px flex-1 bg-border" />
-              <span className="text-xs text-muted-foreground">or continue with email</span>
-              <span className="h-px flex-1 bg-border" />
-            </div>
-
+            <p className="mt-6 text-center text-sm text-muted-foreground">
+              Enter your email and password to continue.
+            </p>
             <form
-              className="space-y-4"
-              onSubmit={(e) => {
+            <form
+              className="mt-5 space-y-4"
                 e.preventDefault();
               }}
             >

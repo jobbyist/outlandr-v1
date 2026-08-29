@@ -1,5 +1,6 @@
 import { createFileRoute, Link } from "@tanstack/react-router";
 import { motion } from "framer-motion";
+import { Newspaper } from "lucide-react";
 import {
   ArrowRight,
   Play,
@@ -19,9 +20,12 @@ import {
 import { AuroraBackground } from "@/components/aurora-background";
 import { SiteNav } from "@/components/site-nav";
 import { SiteFooter } from "@/components/site-footer";
+import { ArticleCard, type ArticleSummary } from "@/components/article-card";
 import { Button } from "@/components/ui/button";
+import { listArticles } from "@/lib/newsroom.functions";
 
 export const Route = createFileRoute("/")({
+  loader: async () => listArticles({ data: { limit: 3 } }),
   head: () => ({
     meta: [
       { title: "Outlandr — Plan Your Move Abroad With Confidence" },
@@ -145,6 +149,7 @@ const destinations = [
 ];
 
 function Index() {
+  const latestArticles = Route.useLoaderData() as ArticleSummary[];
   return (
     <div className="relative min-h-screen">
       <AuroraBackground />
@@ -335,6 +340,38 @@ function Index() {
             </div>
           </div>
         </section>
+
+        {/* Latest News Section */}
+        {latestArticles.length > 0 && (
+          <section id="news-section" className="mx-auto w-full max-w-7xl scroll-mt-24 px-5 pt-20 lg:px-8">
+            <div className="flex flex-wrap items-end justify-between gap-4">
+              <div>
+                <span className="inline-flex items-center gap-2 rounded-full border border-border/70 bg-card/70 px-3.5 py-1.5 text-[0.7rem] font-semibold tracking-[0.14em] text-primary uppercase backdrop-blur-md">
+                  <Newspaper className="h-3.5 w-3.5" /> Latest Updates
+                </span>
+                <h2 className="mt-4 text-2xl font-bold sm:text-3xl">
+                  Stay informed with{" "}
+                  <span className="text-gradient-brand">relocation intelligence</span>.
+                </h2>
+                <p className="mt-2 max-w-xl text-sm text-muted-foreground">
+                  Daily summaries of travel, visa and immigration news that affects your move —
+                  written in plain language by AI, for real people.
+                </p>
+              </div>
+              <Button asChild variant="glass" size="sm">
+                <Link to="/newsroom">
+                  Read all news <ArrowRight className="h-4 w-4" />
+                </Link>
+              </Button>
+            </div>
+
+            <div className="mt-8 grid gap-6 md:grid-cols-2 lg:grid-cols-3">
+              {latestArticles.map((item) => (
+                <ArticleCard key={item.id} article={item} />
+              ))}
+            </div>
+          </section>
+        )}
 
         {/* CTA */}
         <section className="mx-auto w-full max-w-7xl px-5 pt-20 lg:px-8">

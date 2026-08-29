@@ -1,7 +1,8 @@
-import { createFileRoute, Link, useSearch } from "@tanstack/react-router";
+import { createFileRoute, Link, useNavigate, useSearch } from "@tanstack/react-router";
 import { useQuery } from "@tanstack/react-query";
 import { useServerFn } from "@tanstack/react-start";
 import { CheckCircle2, Loader2, XCircle } from "lucide-react";
+import { useEffect } from "react";
 import { AppNav } from "@/components/app-nav";
 import { AuroraBackground } from "@/components/aurora-background";
 import { Button } from "@/components/ui/button";
@@ -29,6 +30,7 @@ export const Route = createFileRoute("/_authenticated/payment/callback")({
 function PaymentCallbackPage() {
   const { reference } = useSearch({ from: "/_authenticated/payment/callback" });
   const confirm = useServerFn(confirmCheckout);
+  const navigate = useNavigate();
 
   const query = useQuery({
     queryKey: ["payment", reference],
@@ -38,6 +40,20 @@ function PaymentCallbackPage() {
   });
 
   const success = query.data?.status === "success";
+
+  useEffect(() => {
+    if (success && query.data) {
+      // Redirect based on what was unlocked
+      const timeoutId = setTimeout(() => {
+        if (query.data.reportPaid) {
+          navigate({ to: "/dashboard" });
+        } else {
+          navigate({ to: "/roadmap" });
+        }
+      }, 3000);
+      return () => clearTimeout(timeoutId);
+    }
+  }, [success, query.data, navigate]);
 
   return (
     <div className="relative min-h-screen">
@@ -62,6 +78,10 @@ function PaymentCallbackPage() {
                 Your {query.data?.plan} plan
                 {query.data?.reportPaid ? " and assessment report are" : " is"} unlocked
                 {query.data?.amountZar ? ` — ${formatZar(query.data.amountZar)} received` : ""}.
+              </p>
+              <p className="mt-3 text-xs text-muted-foreground">
+                Redirecting you to your{" "}
+                {query.data?.reportPaid ? "dashboard" : "roadmap"} in a moment...
               </p>
               <Button asChild variant="hero" size="lg" className="mt-6 w-full">
                 <Link to="/dashboard">Go to your dashboard</Link>
