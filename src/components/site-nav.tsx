@@ -8,6 +8,7 @@ const links = [
   { label: "Features", to: "/" as const, hash: "features" },
   { label: "Destinations", to: "/" as const, hash: "destinations" },
   { label: "How It Works", to: "/" as const, hash: "how-it-works" },
+  { label: "Newsroom", to: "/newsroom" as const, hash: undefined },
   { label: "Pricing", to: "/pricing" as const, hash: undefined },
 ];
 
@@ -43,13 +44,13 @@ export function SiteNav() {
             Log in
           </Link>
           <Button asChild variant="hero" size="sm">
-            <Link to="/assessment">Start Free Assessment</Link>
+            <Link to="/assessment">Start Your Journey →</Link>
           </Button>
         </div>
 
-        <div className="flex items-center gap-2 lg:hidden">
-          <Button asChild variant="hero" size="sm">
-            <Link to="/assessment">Start Free Assessment</Link>
+        <div className="flex items-center gap-2 pl-3 lg:hidden">
+          <Button asChild variant="hero" size="sm" className="h-9 px-3 text-xs">
+            <Link to="/assessment">Start Your Journey →</Link>
           </Button>
           <button
             type="button"
