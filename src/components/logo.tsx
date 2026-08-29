@@ -2,9 +2,9 @@ import { Link } from "@tanstack/react-router";
 
 export function Logo({ className = "" }: { className?: string }) {
   return (
-    <Link to="/" className={`group inline-flex items-center gap-2.5 ${className}`}>
-      <span className="relative inline-flex h-9 w-9 items-center justify-center">
-        <svg viewBox="0 0 40 40" className="h-9 w-9" aria-hidden="true">
+    <Link to="/" className={`group inline-flex items-center gap-2 sm:gap-2.5 ${className}`}>
+      <span className="relative inline-flex h-7 w-7 items-center justify-center sm:h-9 sm:w-9">
+        <svg viewBox="0 0 40 40" className="h-7 w-7 sm:h-9 sm:w-9" aria-hidden="true">
           <defs>
             <linearGradient id="outlandr-mark" x1="0" y1="0" x2="1" y2="1">
               <stop offset="0%" stopColor="oklch(0.5 0.24 264)" />
@@ -37,7 +37,7 @@ export function Logo({ className = "" }: { className?: string }) {
           />
         </svg>
       </span>
-      <span className="text-xl font-bold tracking-tight text-foreground">
+      <span className="text-base font-bold tracking-tight text-foreground sm:text-xl">
         Outlandr<sup className="ml-0.5 text-[0.5rem] align-super">TM</sup>
       </span>
     </Link>
