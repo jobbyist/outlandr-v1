@@ -10,6 +10,8 @@ import {
   FileText,
   Lock,
   Sparkles,
+  Mail,
+  Shield,
   TrendingUp,
 } from "lucide-react";
 import { toast } from "sonner";
@@ -20,6 +22,7 @@ import { getAccount, getRoadmapTasks } from "@/lib/account.functions";
 import { startCheckout } from "@/lib/checkout.functions";
 import { formatZar, isPaidPlan, REPORT_FEE_ZAR } from "@/lib/plans";
 import { downloadReportPdf, type ReportTask } from "@/lib/report-pdf";
+import { createClient } from "@/integrations/supabase/client";
 
 export const Route = createFileRoute("/_authenticated/dashboard")({
   head: () => ({
@@ -50,6 +53,8 @@ const statusLabels: Record<string, string> = {
 function DashboardPage() {
   const queryClient = useQueryClient();
   const fetchAccount = useServerFn(getAccount);
+  const [showMFASetup, setShowMFASetup] = React.useState(false);
+  const [sendingVerification, setSendingVerification] = React.useState(false);
   const fetchTasks = useServerFn(getRoadmapTasks);
   const checkout = useServerFn(startCheckout);
 
@@ -110,6 +115,23 @@ function DashboardPage() {
   }
 
   return (
+  async function sendEmailVerification() {
+    setSendingVerification(true);
+    try {
+      const supabase = createClient();
+      const { error } = await supabase.auth.resend({
+        type: "signup",
+        email: account?.email ?? "",
+      });
+      if (error) throw error;
+      toast.success("Verification email sent");
+    } catch (err: any) {
+      toast.error(err.message || "Failed to send verification email");
+    } finally {
+      setSendingVerification(false);
+    }
+  }
+
     <div className="relative min-h-screen">
       <AuroraBackground />
       <AppNav />
@@ -152,6 +174,45 @@ function DashboardPage() {
 
         {scores && (
           <div className="mt-8 grid gap-5 lg:grid-cols-[1.2fr_1fr]">
+        {account && account.emailConfirmed === false && (
+          <div className="glass-panel mt-8 flex flex-wrap items-center justify-between gap-5 p-6">
+            <div className="flex items-start gap-3">
+              <Mail className="mt-0.5 h-5 w-5 shrink-0 text-primary" />
+              <div>
+                <p className="text-sm font-semibold">Verify your email address</p>
+                <p className="mt-1 text-sm text-muted-foreground">
+                  Confirm your email to unlock all features and secure your account.
+                </p>
+              </div>
+            </div>
+            <Button
+              variant="hero"
+              size="sm"
+              onClick={sendEmailVerification}
+              disabled={sendingVerification}
+            >
+              {sendingVerification ? "Sending..." : "Resend verification email"}
+            </Button>
+          </div>
+        )}
+
+        {account && !showMFASetup && isPaidPlan(account.plan) && (
+          <div className="glass-panel mt-8 flex flex-wrap items-center justify-between gap-5 p-6">
+            <div className="flex items-start gap-3">
+              <Shield className="mt-0.5 h-5 w-5 shrink-0 text-primary" />
+              <div>
+                <p className="text-sm font-semibold">Enable two-factor authentication</p>
+                <p className="mt-1 text-sm text-muted-foreground">
+                  Add an extra layer of security to your account with MFA.
+                </p>
+              </div>
+            </div>
+            <Button variant="hero" size="sm" onClick={() => setShowMFASetup(true)}>
+              Set up MFA
+            </Button>
+          </div>
+        )}
+
             <motion.section
               initial={{ opacity: 0, y: 14 }}
               animate={{ opacity: 1, y: 0 }}

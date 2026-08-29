@@ -44,14 +44,15 @@ const plans = [
     cta: "Get Started",
     variant: "glass" as const,
     features: [
-      "AI-powered assessment (limited)",
+      "AI-powered assessment",
       "Basic readiness score",
       "Top destination matches",
       "Sample relocation roadmap",
       "Access to free resources",
       "Community support",
     ],
-    note: { title: "Perfect for getting started", body: "Explore your options and see what's possible." },
+    note: { title: "Perfect for exploring", body: "Get started and see what's possible with Outlandr." },
+    addOn: "Optional: Full AI-assisted, human-reviewed assessment & roadmap for R1,099 (once-off)",
   },
   {
     id: "pro" as const,
@@ -72,6 +73,7 @@ const plans = [
       "Tax emigration guidance",
       "Document checklist & templates",
       "Priority support",
+      "Partner discounts on flights, rentals etc",
     ],
     note: { title: "Best value for most users", body: "Everything you need to plan with confidence." },
   },
@@ -93,6 +95,7 @@ const plans = [
       "Concierge support",
       "Assessment re-evaluations",
       "Expedited report delivery",
+      "Partner discounts on flights, rentals etc",
     ],
     note: { title: "For a seamless journey", body: "Personalised guidance every step of the way." },
   },
@@ -262,6 +265,13 @@ function PricingPage() {
               </ul>
 
               <div className="mt-auto pt-6">
+              {plan.addOn && (
+                <div className="mt-5 rounded-xl border border-primary/30 bg-accent/50 p-4">
+                  <p className="text-xs font-semibold text-primary">Available Add-On</p>
+                  <p className="mt-1 text-xs text-muted-foreground">{plan.addOn}</p>
+                </div>
+              )}
+
                 <div className="rounded-2xl bg-accent/70 p-4">
                   <p className="text-sm font-semibold">{plan.note.title}</p>
                   <p className="mt-0.5 text-xs text-muted-foreground">{plan.note.body}</p>

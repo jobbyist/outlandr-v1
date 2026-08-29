@@ -1,6 +1,6 @@
 import { createFileRoute, Link, useNavigate } from "@tanstack/react-router";
 import { AnimatePresence, motion } from "framer-motion";
-import { ArrowLeft, ArrowRight, Check, Lock, Plane, Sparkles } from "lucide-react";
+import { ArrowLeft, ArrowRight, Check, Lock, Plane, Sparkles, FileText } from "lucide-react";
 import { useEffect, useState } from "react";
 import { AuroraBackground } from "@/components/aurora-background";
 import { Logo } from "@/components/logo";
@@ -13,6 +13,7 @@ import {
   type AssessmentState,
   type Direction,
 } from "@/lib/assessment";
+import { formatZar, REPORT_FEE_ZAR } from "@/lib/plans";
 
 export const Route = createFileRoute("/assessment")({
   head: () => ({
@@ -99,6 +100,7 @@ function AssessmentPage() {
   const navigate = useNavigate();
   const [state, setState] = useState<AssessmentState>(emptyAssessment);
   const [step, setStep] = useState(0);
+  const [wantsFullReport, setWantsFullReport] = useState(false);
   const [typing, setTyping] = useState(true);
 
   useEffect(() => {
@@ -133,8 +135,12 @@ function AssessmentPage() {
   function answer(value: string) {
     const answers = { ...state.answers, [current.id]: value };
     const done = step + 1 >= total;
-    persist({ ...state, answers, completed: done });
+    const updated = { ...state, answers, completed: done };
+    persist(updated);
     if (done) {
+      if (wantsFullReport && state.plan === "free") {
+        sessionStorage.setItem("include_report", "true");
+      }
       navigate({ to: "/pricing" });
     } else {
       setStep(step + 1);
@@ -280,6 +286,41 @@ function AssessmentPage() {
             </div>
           )}
         </section>
+
+          {state.direction && progress >= 50 && state.plan === "free" && (
+            <motion.div
+              initial={{ opacity: 0, y: 10 }}
+              animate={{ opacity: 1, y: 0 }}
+              className="glass-card mt-6 p-5"
+            >
+              <div className="flex items-start gap-3">
+                <FileText className="mt-0.5 h-5 w-5 shrink-0 text-primary" />
+                <div className="flex-1">
+                  <p className="text-sm font-semibold">Upgrade to Full Assessment Report</p>
+                  <p className="mt-1 text-xs text-muted-foreground">
+                    Get a comprehensive AI-assisted, human-reviewed assessment with downloadable
+                    roadmap for {formatZar(REPORT_FEE_ZAR)} (once-off).
+                  </p>
+                  <button
+                    type="button"
+                    onClick={() => setWantsFullReport(!wantsFullReport)}
+                    className="mt-3 inline-flex items-center gap-2 text-xs font-medium"
+                  >
+                    <span
+                      className={`flex h-4 w-4 items-center justify-center rounded border ${
+                        wantsFullReport
+                          ? "border-primary bg-primary text-primary-foreground"
+                          : "border-input bg-card"
+                      }`}
+                    >
+                      {wantsFullReport && <Check className="h-3 w-3" />}
+                    </span>
+                    Yes, include full report
+                  </button>
+                </div>
+              </div>
+            </motion.div>
+          )}
 
         <aside className="space-y-4">
           <div className="glass-panel p-5">

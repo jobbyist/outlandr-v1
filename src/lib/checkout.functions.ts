@@ -17,6 +17,8 @@ export const startCheckout = createServerFn({ method: "POST" })
   .handler(async ({ data, context }) => {
     const plans: PlanId[] = ["free", "pro", "expert"];
     const intervals: BillingInterval[] = ["monthly", "yearly"];
+    
+    // Validate input
     if (!plans.includes(data.plan)) throw new Error("Unknown plan");
     if (!intervals.includes(data.interval)) throw new Error("Unknown billing interval");
 
@@ -24,9 +26,11 @@ export const startCheckout = createServerFn({ method: "POST" })
     if (!email) throw new Error("Your account has no email address on file.");
     await ensureAccount({ userId: context.userId, email });
 
-    const includeReport = data.plan === "free" ? Boolean(data.includeReport) : true;
+    // For free plan, user can opt in to report; for paid plans, report is always included
+    const shouldIncludeReport = data.plan === "free" ? Boolean(data.includeReport) : true;
 
-    if (data.plan === "free" && !includeReport) {
+    // If free plan and no report requested, nothing to charge
+    if (data.plan === "free" && !shouldIncludeReport) {
       return { free: true as const, authorizationUrl: null, reference: null, amountZar: 0 };
     }
 
@@ -35,7 +39,7 @@ export const startCheckout = createServerFn({ method: "POST" })
       email,
       plan: data.plan,
       interval: data.interval,
-      includeReport,
+      includeReport: shouldIncludeReport,
       origin: data.origin,
     });
 
